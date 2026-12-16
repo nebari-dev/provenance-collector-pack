@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Playwright browser tests and axe accessibility scans (light and dark mode) run
+  on every pull request against a mocked API, with no cluster. The specs moved
+  from `test/e2e/` to `frontend/e2e/`.
+
 ### Changed
 - Integration test migrated to `action-nebari-sandbox` v3, which provisions the
   sandbox through NIC's `local` (kind) provider instead of k3d + NIC's
@@ -16,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is now pinned to `v0.13.0` rather than tracking `latest`.
 
 ### Fixed
+- Dashboard accessibility: image rows open from the keyboard, the image details
+  drawer traps focus and returns it on close, the table filters and pagination
+  buttons have accessible names, and low-contrast badges and labels meet WCAG AA.
 - Integration test no longer races ArgoCD's first sync. `add-software-pack`'s
   `wait-healthy` returns as soon as the Application exists, because ArgoCD
   aggregates an Application with zero live resources to `Healthy`; the

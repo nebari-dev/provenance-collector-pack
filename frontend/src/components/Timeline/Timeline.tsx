@@ -50,8 +50,8 @@ export function Timeline({
             )}
           >
             <div className="font-semibold text-xs">{d.toLocaleDateString()}</div>
-            <div className="text-[11px] text-muted-foreground">{d.toLocaleTimeString()}</div>
-            <div className="mt-0.5 text-[10px] text-muted-foreground">
+            <div className="text-[11px] text-muted-foreground-strong">{d.toLocaleTimeString()}</div>
+            <div className="mt-0.5 text-[10px] text-muted-foreground-strong">
               {r.summary.totalImages} images
             </div>
           </button>

@@ -5,9 +5,15 @@ npm-debug.log*
 node_modules
 dist
 dist-ssr
+dist-e2e
 *.local
 
 .env
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
 
 # Editor directories and files
 .vscode/*

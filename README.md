@@ -522,10 +522,48 @@ npm run dev      # Vite dev server (proxies /api to $WEBAPI_URL, default http://
 npm run build    # tsc + vite build → dist/ (baked into the frontend nginx image)
 npm run check    # Biome lint + format
 npm test         # Vitest
+npm run e2e      # Playwright browser + accessibility tests (see below)
 ```
 
 For a full local loop against a real dashboard, see the [Web Dashboard](#web-dashboard) section
 (`make ui-up` + `make seed` + `make ui-dev` in `dev/`).
+
+### Browser and accessibility tests
+
+Playwright specs live in `frontend/e2e/`. They need no cluster, backend, or Keycloak: Playwright builds
+and serves the SPA, and `/api` is answered from `frontend/e2e/fixtures/`.
+
+```bash
+cd frontend
+npx playwright install chromium      # once, and after a Playwright upgrade
+npm run e2e                          # everything
+npm run e2e -- e2e/mocked/a11y.spec.ts   # accessibility only
+npm run e2e:ui                       # interactive runner: step through, inspect, rerun
+npm run e2e -- --debug -g "drawer"   # Playwright Inspector on matching tests
+npx playwright show-report           # last run, with traces, videos, and axe results
+```
+
+| Project | Runs | When |
+|---------|------|------|
+| `mocked` (default) | `e2e/mocked` and `e2e/shared` | Every PR (`frontend-e2e` in `test.yaml`) |
+| `live` | `e2e/shared` | When `DASHBOARD_URL` is set (`test-integration.yaml`) |
+
+To run `live`, start the SPA against a real dashboard that holds exactly two reports, then
+`DASHBOARD_URL=http://localhost:5173 npx playwright test --project=live`. The newer report must contain
+an image the older one lacks; set `TIMELINE_NEW_IMAGE` to its name.
+
+The accessibility tests run [axe](https://github.com/dequelabs/axe-core) on each major UI state in light and
+dark mode and fail on any serious or critical WCAG 2.1 A/AA violation. Fix the violation if you can.
+Otherwise add a commented entry to `frontend/e2e/a11y-allowlist.ts`.
+
+If the Go export format or a report fixture changes, regenerate the export fixtures from the repo root:
+
+```bash
+PROVENANCE_REPORT_PATH=frontend/e2e/fixtures/reports go run ./cmd/dashboard &
+url='http://localhost:8080/api/export?filename=provenance-20260709-060000.json'
+curl -s "$url&format=csv" > frontend/e2e/fixtures/exports/provenance-report.csv
+curl -s "$url&format=markdown" > frontend/e2e/fixtures/exports/provenance-report.md
+```
 
 ### Local Testing with kind
 

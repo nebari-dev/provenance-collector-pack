@@ -117,7 +117,7 @@ export function StatCards({ summary }: { summary: ReportSummary }) {
             >
               {stat.value}
             </div>
-            <div className="mt-0.5 font-medium text-[10px] text-muted-foreground uppercase tracking-wider">
+            <div className="mt-0.5 font-medium text-[10px] text-muted-foreground-strong uppercase tracking-wider">
               {stat.label}
             </div>
           </button>

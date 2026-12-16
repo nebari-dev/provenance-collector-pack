@@ -52,16 +52,20 @@ export function Topbar() {
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger
             variant="ghost"
-            aria-label="Account menu"
             className="h-auto px-2.5 py-1 hover:bg-header-action-hover hover:no-underline focus-visible:ring-offset-0 active:bg-header-action-hover data-[popup-open]:bg-header-action-hover data-[popup-open]:no-underline"
           >
-            <Avatar>
+            <Avatar aria-hidden="true">
               <AvatarFallback className="bg-primary font-semibold text-primary-foreground">
                 {userInitials(user?.name, user?.email)}
               </AvatarFallback>
             </Avatar>
 
-            <span>{displayName}</span>
+            {/* Named by its content, not an aria-label, so the accessible name
+                includes the visible text (WCAG 2.5.3). */}
+            <span>
+              {displayName}
+              <span className="sr-only">, account menu</span>
+            </span>
 
             <ChevronDown />
           </DropdownMenuTrigger>

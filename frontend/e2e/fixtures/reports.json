@@ -1,0 +1,34 @@
+[
+  {
+    "filename": "provenance-20260709-060000.json",
+    "generatedAt": "2026-07-09T06:00:00Z",
+    "summary": {
+      "totalImages": 30,
+      "uniqueImages": 30,
+      "signedImages": 19,
+      "verifiedImages": 11,
+      "imagesWithSBOM": 15,
+      "imagesWithProvenance": 14,
+      "imagesWithUpdates": 14,
+      "totalHelmReleases": 3,
+      "helmReleasesWithUpdates": 0
+    },
+    "clusterName": "e2e-cluster"
+  },
+  {
+    "filename": "provenance-20260708-060000.json",
+    "generatedAt": "2026-07-08T06:00:00Z",
+    "summary": {
+      "totalImages": 10,
+      "uniqueImages": 10,
+      "signedImages": 6,
+      "verifiedImages": 5,
+      "imagesWithSBOM": 6,
+      "imagesWithProvenance": 4,
+      "imagesWithUpdates": 4,
+      "totalHelmReleases": 2,
+      "helmReleasesWithUpdates": 0
+    },
+    "clusterName": "e2e-cluster"
+  }
+]

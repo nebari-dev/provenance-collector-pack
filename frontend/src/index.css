@@ -182,7 +182,8 @@
   /* App-defined header tokens (not shipped by @nebari/theme) */
   --header-action-hover: #4a4a50;
   --notification-badge: #e00000;
-  --sign-out-foreground: #ff6b6b;
+  /* The skill's #ff6b6b is 4.4:1 on --popover, under the WCAG AA 4.5:1. */
+  --sign-out-foreground: var(--destructive-foreground);
 }
 
 @keyframes nebari-fade-in {
