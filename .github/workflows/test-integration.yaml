@@ -222,19 +222,16 @@ jobs:
             sleep 1
           done
 
-      - name: Install Playwright
-        working-directory: test/e2e
-        run: |
-          npm init -y > /dev/null
-          npm install --no-save @playwright/test@1.48.2
-          npx playwright install --with-deps chromium
+      - name: Install Playwright browser
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
 
       - name: Run dashboard e2e tests
-        working-directory: test/e2e
+        working-directory: frontend
         env:
           DASHBOARD_URL: http://localhost:5173
           TIMELINE_NEW_IMAGE: traefik/whoami
-        run: npx playwright test --reporter=list
+        run: npx playwright test --project=live
 
       # Always upload — videos and traces are recorded on every run, not just
       # on failure, so reviewers can see what the bot actually saw without
@@ -245,8 +242,8 @@ jobs:
         with:
           name: playwright-artifacts
           path: |
-            test/e2e/playwright-report
-            test/e2e/test-results
+            frontend/playwright-report
+            frontend/test-results
           if-no-files-found: ignore
           retention-days: 14
 

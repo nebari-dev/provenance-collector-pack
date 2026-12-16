@@ -1,6 +1,6 @@
+import { Dialog } from "@base-ui/react/dialog";
 import { useAtom } from "jotai";
 import { X } from "lucide-react";
-import { useEffect } from "react";
 import type { ImageRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { detailImageAtom } from "@/store/uiAtoms";
@@ -196,46 +196,31 @@ function DetailContent({ img }: { img: ImageRecord }) {
 
 export function ImageDetailDrawer() {
   const [img, setImg] = useAtom(detailImageAtom);
-  const open = img != null;
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setImg(null);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, setImg]);
-
+  // Dialog supplies the modal behavior: focus moves in and is trapped, Escape
+  // and a backdrop click close it, and focus returns to the row on close.
   return (
-    <>
-      <div
-        aria-hidden
-        onClick={() => setImg(null)}
-        className={cn(
-          "fixed inset-0 z-40 bg-scrim transition-opacity duration-200",
-          open ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
-      />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label="Image details"
-        className={cn(
-          "fixed inset-y-0 right-0 z-50 w-[520px] max-w-full overflow-y-auto border-border border-l bg-card transition-transform duration-[250ms] ease-[--ease-standard]",
-          open ? "translate-x-0" : "translate-x-full",
-        )}
-      >
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={() => setImg(null)}
-          className="absolute top-3 right-4 rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+    <Dialog.Root
+      open={img != null}
+      onOpenChange={(open) => {
+        if (!open) setImg(null);
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-40 bg-scrim transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+        <Dialog.Popup
+          aria-label="Image details"
+          className="fixed inset-y-0 right-0 z-50 w-[520px] max-w-full overflow-y-auto border-border border-l bg-card outline-none transition-transform duration-[250ms] ease-(--ease-standard) data-[ending-style]:translate-x-full data-[starting-style]:translate-x-full"
         >
-          <X className="size-4" />
-        </button>
-        {img ? <DetailContent img={img} /> : null}
-      </aside>
-    </>
+          <Dialog.Close
+            aria-label="Close"
+            className="absolute top-3 right-4 rounded p-1 text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X className="size-4" />
+          </Dialog.Close>
+          {img ? <DetailContent img={img} /> : null}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

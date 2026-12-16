@@ -130,6 +130,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
           <Input
             type="text"
             data-testid="image-search"
+            aria-label="Search images"
             value={filters.search}
             placeholder="Search image, workload..."
             onChange={(e) => patchFilter({ search: e.target.value })}
@@ -191,7 +192,11 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
         <TableHeader>
           <TableRow>
             {COLUMNS.map((c) => (
-              <TableHead key={c.key} onClick={() => onSortClick(c.key)}>
+              <TableHead
+                key={c.key}
+                aria-sort={sort.col === c.key ? (sort.asc ? "ascending" : "descending") : "none"}
+                onClick={() => onSortClick(c.key)}
+              >
                 <span className="flex items-center gap-1">
                   {c.label}
                   {sortArrow(c.key)}
@@ -210,10 +215,23 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
                 <TableRow
                   key={`${img.namespace}/${img.workload.kind}/${img.workload.name}/${img.image}`}
                   className="cursor-pointer"
-                  onClick={() => setDetailImage(img)}
+                  onClick={(e) => {
+                    // The whole row is a mouse target, but focus belongs on its
+                    // button so the drawer can hand it back on close.
+                    e.currentTarget.querySelector("button")?.focus();
+                    setDetailImage(img);
+                  }}
                 >
                   <TableCell>
-                    <span className="font-mono text-xs">{img.image}</span>
+                    {/* Keyboard access to the row. Its click bubbles to the row's
+                        onClick above. */}
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      className="cursor-pointer rounded-sm text-left font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {img.image}
+                    </button>
                     {img.digest ? (
                       <div className="font-mono text-[10px] text-muted-foreground">
                         {img.digest.substring(7, 19)}
@@ -260,6 +278,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
           </div>
           <div className="flex items-center gap-1">
             <Button
+              aria-label="First page"
               variant="outline"
               size="sm"
               disabled={clampedPage === 0}
@@ -268,6 +287,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
               «
             </Button>
             <Button
+              aria-label="Previous page"
               variant="outline"
               size="sm"
               disabled={clampedPage === 0}
@@ -276,6 +296,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
               ‹
             </Button>
             <Button
+              aria-label="Next page"
               variant="outline"
               size="sm"
               disabled={clampedPage >= totalPages - 1}
@@ -284,6 +305,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
               ›
             </Button>
             <Button
+              aria-label="Last page"
               variant="outline"
               size="sm"
               disabled={clampedPage >= totalPages - 1}
@@ -299,7 +321,7 @@ export function ImagesTable({ images }: { images: ImageRecord[] }) {
                 setPage(0);
               }}
             >
-              <SelectTrigger className="h-7 w-auto min-w-[92px]">
+              <SelectTrigger aria-label="Rows per page" className="h-7 w-auto min-w-[92px]">
                 <SelectValue>
                   {(v) => PAGE_SIZE_ITEMS.find((i) => i.value === v)?.label ?? `${pageSize}/page`}
                 </SelectValue>
@@ -346,7 +368,7 @@ function FilterSelect({
         value={value}
         onValueChange={(v) => onChange((v as string | null) ?? "")}
       >
-        <SelectTrigger className="h-8 w-auto min-w-[92px]">
+        <SelectTrigger aria-label={`${label} filter`} className="h-8 w-auto min-w-[92px]">
           <SelectValue>{(v) => options.find((o) => o.value === v)?.label ?? "All"}</SelectValue>
         </SelectTrigger>
         <SelectContent>
