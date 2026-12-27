@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Provenance Collector has its own icon, used for the favicon and, by default,
+  the landing page tile. Set `nebariapp.landingPage.icon` to use another.
 - Playwright browser tests and axe accessibility scans (light and dark mode) run
   on every pull request against a mocked API, with no cluster. The specs moved
   from `test/e2e/` to `frontend/e2e/`.
