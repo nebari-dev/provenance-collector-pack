@@ -26,14 +26,7 @@ export const EMPTY_FILTERS: ImageFilters = {
 };
 
 export type SortColumn =
-  | ""
-  | "image"
-  | "namespace"
-  | "workload"
-  | "signature"
-  | "provenance"
-  | "sbom"
-  | "update";
+  "" | "image" | "namespace" | "workload" | "signature" | "provenance" | "sbom" | "update";
 
 export interface SortState {
   col: SortColumn;
